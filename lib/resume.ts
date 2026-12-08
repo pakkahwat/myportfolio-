@@ -61,8 +61,14 @@ export interface Project {
   tags: string[]
   outcome?: Localized
   links?: ProjectLink[]
-  // Card artwork: a browser-framed screenshot, the animated ID-scan phone, or an icon.
-  visual?: { kind: 'shot'; src: string; host: string } | { kind: 'scan' }
+  // Card artwork: a browser-framed screenshot, the animated ID-scan phone, or a
+  // drawn animation for the company systems (no company screens or data in it).
+  visual?:
+    | { kind: 'shot'; src: string; host: string }
+    | { kind: 'scan' }
+    | { kind: 'art'; art: 'stock' | 'auction' | 'sync' | 'pos' }
+  // Extra real screenshots shown in a viewer from the card (dev environment, test data).
+  screenshots?: { src: string; alt: Localized }[]
   icon?: 'scan' | 'gavel' | 'sync' | 'receipt' | 'star' | 'cpu' | 'phone'
   // Bento size inside its group: feature = 2/3 width, side = 1/3, wide = full row.
   layout?: 'feature' | 'side' | 'wide'
@@ -386,6 +392,13 @@ export const projects: Project[] = [
   {
     name: 'Check Stock System',
     icon: 'scan',
+    visual: { kind: 'art', art: 'stock' },
+    screenshots: [
+      {
+        src: '/projects/checkstock-full.webp',
+        alt: { en: 'Check Stock — random stock-check screen (dev, test data)', th: 'Check Stock — หน้าสุ่มตรวจสต็อก (dev, ข้อมูลทดสอบ)' },
+      },
+    ],
     group: 'work',
     badge: internal,
     meta: 'Easy Money · 2023 – 2026',
@@ -402,6 +415,7 @@ export const projects: Project[] = [
   {
     name: 'Project M — Foreclosed Asset Management',
     icon: 'gavel',
+    visual: { kind: 'art', art: 'auction' },
     group: 'work',
     badge: internal,
     meta: 'Easy Money · 2023 – 2026',
@@ -418,6 +432,7 @@ export const projects: Project[] = [
   {
     name: 'ERP Connect',
     icon: 'sync',
+    visual: { kind: 'art', art: 'sync' },
     group: 'work',
     badge: internal,
     meta: 'Easy Money · 2023 – 2026',
@@ -434,6 +449,7 @@ export const projects: Project[] = [
   {
     name: 'POS System — PTT FitAuto & KingpowerClick',
     icon: 'receipt',
+    visual: { kind: 'art', art: 'pos' },
     group: 'work',
     badge: { en: 'client', th: 'งานลูกค้า' },
     meta: 'AdaSoft · 2021 – 2023',
@@ -513,6 +529,9 @@ export const ui = {
   resumeMeta: { en: '2 pages · A4 · TH / EN', th: '2 หน้า · A4 · ไทย / อังกฤษ' } as Localized,
   outcome: { en: 'Outcome', th: 'ผลลัพธ์' } as Localized,
   liveSite: { en: 'Live site', th: 'เว็บจริง' } as Localized,
+  screens: { en: 'Real screens (dev)', th: 'หน้าจอจริง (dev)' } as Localized,
+  screensNote: { en: 'From the dev environment — all data shown is test data.', th: 'จากระบบ dev — ข้อมูลในภาพเป็นข้อมูลทดสอบทั้งหมด' } as Localized,
+  close: { en: 'Close', th: 'ปิด' } as Localized,
   themeToDark: { en: 'Switch to dark theme', th: 'เปลี่ยนเป็นธีมมืด' } as Localized,
   themeToLight: { en: 'Switch to light theme', th: 'เปลี่ยนเป็นธีมสว่าง' } as Localized,
   language: { en: 'Language', th: 'ภาษา' } as Localized,

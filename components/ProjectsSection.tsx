@@ -7,6 +7,8 @@ import { techKeys } from '@/lib/techIcons'
 import { useTechFilter } from '@/lib/TechFilter'
 import { useT, type Localized } from '@/lib/useT'
 import SectionHeader from './SectionHeader'
+import ProjectArt from './ProjectArt'
+import ScreenshotViewer from './ScreenshotViewer'
 import Reveal from './Reveal'
 import { Icon } from './ui'
 import styles from './ProjectsSection.module.css'
@@ -27,6 +29,7 @@ function Visual({ proj }: { proj: Project }) {
       </div>
     )
   }
+  if (proj.visual?.kind === 'art') return <ProjectArt art={proj.visual.art} />
   if (proj.visual?.kind === 'scan') {
     // Phone reading a (fake) ID card on-device — no real data is shown.
     return (
@@ -133,9 +136,12 @@ function ProjectCard({
           </p>
         )}
 
-        {proj.links && proj.links.length > 0 && (
+        {!!(proj.links?.length || proj.screenshots?.length) && (
           <div className={styles.links}>
-            {proj.links.map((link) => (
+            {proj.screenshots && (
+              <ScreenshotViewer title={t(proj.name)} shots={proj.screenshots} className={styles.link} />
+            )}
+            {proj.links?.map((link) => (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
                 <Icon name={link.kind === 'github' ? 'github' : 'globe'} size={16} />
                 {link.kind === 'github' ? 'GitHub' : t(ui.liveSite)}

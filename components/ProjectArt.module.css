@@ -1,0 +1,357 @@
+/* Shared frame — same size and spot as the screenshot frames on other cards */
+.art {
+  position: relative;
+  margin: 14px 14px 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.stockBg {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.16));
+}
+.auctionBg {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(99, 102, 241, 0.2));
+}
+.syncBg {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(20, 184, 166, 0.2));
+}
+.posBg {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(245, 158, 11, 0.2));
+}
+
+/* ---------- Check Stock: scan, then tick the lots ---------- */
+.stock {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.scanner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 150px;
+  border-radius: 20px;
+  border: 3px solid var(--text);
+  background: var(--tile-solid);
+  transform: rotate(-5deg);
+}
+.barcode {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 46px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+}
+.barcode i {
+  display: block;
+  background: #111;
+}
+.beam {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: #ef4444;
+  box-shadow: 0 0 12px 2px #ef4444;
+  animation: beam 1.6s ease-in-out infinite;
+}
+@keyframes beam {
+  0%,
+  100% {
+    top: 40%;
+  }
+  50% {
+    top: 60%;
+  }
+}
+.checklist {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 10px;
+  background: var(--tile-solid);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--text);
+  animation: row 4.2s ease infinite both;
+}
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--border-strong);
+  color: transparent;
+  animation: tick 4.2s ease infinite both;
+}
+@keyframes tick {
+  0%,
+  8% {
+    background: transparent;
+    border-color: var(--border-strong);
+    color: transparent;
+  }
+  14%,
+  88% {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+  }
+  100% {
+    background: transparent;
+    border-color: var(--border-strong);
+    color: transparent;
+  }
+}
+@keyframes row {
+  0%,
+  8% {
+    transform: none;
+  }
+  12% {
+    transform: translateX(4px);
+  }
+  16%,
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- Project M: gavel strikes, tag gets stamped ---------- */
+.auction {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.gavel {
+  color: var(--text);
+  transform-origin: 80% 80%;
+  animation: strike 2.4s cubic-bezier(0.5, 0, 0.3, 1.4) infinite;
+}
+@keyframes strike {
+  0%,
+  55%,
+  100% {
+    transform: rotate(-28deg);
+  }
+  62% {
+    transform: rotate(8deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+.tag {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--tile-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--glass-shadow);
+}
+.tagLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.price {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.sold {
+  position: absolute;
+  right: -12px;
+  top: -10px;
+  padding: 2px 8px;
+  border: 2px solid #dc2626;
+  border-radius: 6px;
+  background: var(--tile-solid);
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transform: rotate(12deg) scale(0);
+  animation: stamp 2.4s ease infinite;
+}
+@keyframes stamp {
+  0%,
+  60% {
+    transform: rotate(12deg) scale(0);
+  }
+  66% {
+    transform: rotate(12deg) scale(1.25);
+  }
+  72%,
+  92% {
+    transform: rotate(12deg) scale(1);
+  }
+  100% {
+    transform: rotate(12deg) scale(0);
+  }
+}
+
+/* ---------- ERP Connect: records both ways ---------- */
+.sync {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 86%;
+}
+.node {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 12px 10px;
+  min-width: 82px;
+  border-radius: 14px;
+  background: var(--tile-solid);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.lanes {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+}
+.lane {
+  position: relative;
+  height: 2px;
+  border-top: 2px dashed var(--border-strong);
+}
+.lane i {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--g1);
+  animation: travel 2.4s linear infinite;
+}
+.lane i:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.lane i:nth-child(3) {
+  animation-delay: 1.6s;
+}
+.laneBack i {
+  background: var(--g3);
+  animation-name: travelBack;
+}
+@keyframes travel {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+@keyframes travelBack {
+  from {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 0;
+    opacity: 0;
+  }
+}
+
+/* ---------- POS: receipt feeding out ---------- */
+.pos {
+  position: absolute;
+  inset: 0;
+}
+.till {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 14%;
+  width: 168px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--text);
+  transform: translateX(-50%);
+}
+.slot {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tile-solid);
+  opacity: 0.6;
+}
+.receipt {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(14% + 36px);
+  display: grid;
+  gap: 8px;
+  width: 124px;
+  padding: 20px 14px 16px;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.4);
+  transform: translateX(-50%);
+  animation: feed 3.6s ease-out infinite;
+}
+.line {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #cbd5e1;
+}
+.total {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+@keyframes feed {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  60%,
+  90% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}

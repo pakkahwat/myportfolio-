@@ -449,6 +449,8 @@
   margin-top: 16px;
 }
 .link {
+  cursor: pointer;
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   gap: 6px;
