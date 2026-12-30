@@ -109,7 +109,7 @@ export const profile = {
 }
 
 // Shown in the footer. Bump whenever the content changes.
-export const lastUpdated: Localized = { en: 'Oct 2026', th: 'ต.ค. 2026' }
+export const lastUpdated: Localized = { en: 'Dec 2026', th: 'ธ.ค. 2026' }
 
 // Public copies of the résumé (no birth date / home address / phone — this
 // site is public). Rebuilt from the private CV with scripts/resume/.
@@ -119,15 +119,15 @@ export const resumeFiles = [
 ] as const
 
 export const summary: Localized = {
-  en: 'Software Engineer with 5 years of experience spanning full-stack development and technical support. Specializes in production troubleshooting, database optimization, and mission-critical system maintenance — cutting incident resolution from hours to minutes through hands-on root cause analysis on live systems. Operates across finance and pawnshop industries with deep ownership of multiple concurrent production systems. In 2026 I also shipped three public web apps of my own: browser-only PDF tools on WebAssembly, an equipment lending system with on-device ID-card OCR that a real community uses every day, and an AI-vs-human football prediction league.',
-  th: 'Software Engineer ประสบการณ์ 5 ปี ครอบคลุมงานพัฒนา full-stack และ technical support เชี่ยวชาญการแก้ปัญหาระบบ production การเพิ่มประสิทธิภาพฐานข้อมูล และการดูแลระบบที่สำคัญต่อธุรกิจ — ลดเวลาแก้ไขเหตุการณ์จากหลักชั่วโมงเหลือหลักนาที ด้วยการไล่หาต้นตอจากข้อมูลจริงบนระบบที่ใช้งานอยู่ ดูแลระบบ production หลายตัวพร้อมกันในอุตสาหกรรมการเงินและโรงรับจำนำ ปี 2026 ยังสร้างเว็บแอปของตัวเองที่เปิดใช้งานจริง 3 ตัว ได้แก่ เครื่องมือ PDF ที่ทำงานในเบราว์เซอร์ทั้งหมดด้วย WebAssembly, ระบบยืม-คืนอุปกรณ์ที่อ่านบัตรประชาชนในเครื่องซึ่งชุมชนใช้งานทุกวัน และลีกทายผลฟุตบอล AI ปะทะคน',
+  en: 'Software Engineer with 6 years of experience spanning full-stack development and technical support. Specializes in production troubleshooting, database optimization, and mission-critical system maintenance — tracing root causes on live systems and tuning queries and indexes to speed up data loading. Operates across finance and pawnshop industries with deep ownership of multiple concurrent production systems. In 2026 I also shipped three public web apps of my own: browser-only PDF tools on WebAssembly, an equipment lending system with on-device ID-card OCR that a real community uses every day, and an AI-vs-human football prediction league.',
+  th: 'Software Engineer ประสบการณ์ 6 ปี ครอบคลุมงานพัฒนา full-stack และ technical support เชี่ยวชาญการแก้ปัญหาระบบ production การเพิ่มประสิทธิภาพฐานข้อมูล และการดูแลระบบที่สำคัญต่อธุรกิจ — ไล่หาต้นตอจากข้อมูลจริงบนระบบที่ใช้งานอยู่ และปรับ query กับ index ให้โหลดข้อมูลเร็วขึ้น ดูแลระบบ production หลายตัวพร้อมกันในอุตสาหกรรมการเงินและโรงรับจำนำ ปี 2026 ยังสร้างเว็บแอปของตัวเองที่เปิดใช้งานจริง 3 ตัว ได้แก่ เครื่องมือ PDF ที่ทำงานในเบราว์เซอร์ทั้งหมดด้วย WebAssembly, ระบบยืม-คืนอุปกรณ์ที่อ่านบัตรประชาชนในเครื่องซึ่งชุมชนใช้งานทุกวัน และลีกทายผลฟุตบอล AI ปะทะคน',
 }
 
 export const kpis: Kpi[] = [
-  { value: '5', label: { en: 'Years of experience', th: 'ปีประสบการณ์' } },
-  { value: '5+', label: { en: 'Production systems owned', th: 'ระบบ production ที่ดูแล' } },
-  { value: '99%+', label: { en: 'Uptime kept', th: 'Uptime ที่รักษาไว้' } },
-  { value: 'hrs→min', label: { en: 'Incident fix time', th: 'เวลาแก้เหตุขัดข้อง' } },
+  { value: '6', label: { en: 'Years of experience', th: 'ปีประสบการณ์' } },
+  { value: '4', label: { en: 'Production systems maintained', th: 'ระบบ production ที่ดูแล' } },
+  { value: '3', label: { en: 'Own apps live today', th: 'แอปของตัวเองที่เปิดใช้จริง' } },
+  { value: '12', label: { en: 'In-browser PDF tools built', th: 'เครื่องมือ PDF ที่สร้างเอง' } },
 ]
 
 // Skill names / sub-labels / levels are technical terms — kept in English.
@@ -160,22 +160,22 @@ export const languages: Language[] = [
 export const stories: Story[] = [
   {
     head: {
-      en: 'Eliminated Tier 1/2 Dependency for Production Incidents',
-      th: 'ตัดการพึ่งพา Tier 1/2 ในการแก้เหตุ Production',
+      en: 'Faster Data Loading After Go-Live',
+      th: 'โหลดข้อมูลเร็วขึ้นหลังเปิดใช้งานจริง',
     },
     desc: {
-      en: 'Resolved mission-critical issues through real-time troubleshooting and direct DB fixes — cutting resolution time from hours → minutes, bypassing traditional escalation entirely.',
-      th: 'แก้ปัญหาที่สำคัญต่อธุรกิจผ่านการ troubleshoot แบบเรียลไทม์และแก้ที่ DB โดยตรง — ลดเวลาแก้จากหลักชั่วโมง → หลักนาที ข้ามขั้นตอน escalation แบบเดิมไปเลย',
+      en: 'Once phase 1 was in daily use, went back to my own slow data loading and sped it up, and kept adding indexes to cut query time.',
+      th: 'หลัง phase 1 เปิดใช้งาน กลับไปปรับส่วนโหลดข้อมูลที่ตัวเองทำไว้และยังช้าให้เร็วขึ้น และทำ index เป็นประจำเพื่อลดเวลา query',
     },
   },
   {
     head: {
-      en: 'Automated Manual Processes at Scale',
-      th: 'ทำงานแมนนวลให้เป็นอัตโนมัติในวงกว้าง',
+      en: 'Streamlined Branch Operations at Scale',
+      th: 'ทำให้งานของสาขาคล่องตัวขึ้นในวงกว้าง',
     },
     desc: {
-      en: "Transformed Check Stock from manual branch audits to 24/7 automated nationwide verification; replaced Project M's manual Oracle data entry with direct ERP integration.",
-      th: 'เปลี่ยน Check Stock จากการตรวจสาขาด้วยมือ เป็นการตรวจสอบอัตโนมัติทั่วประเทศ 24/7; แทนการคีย์ข้อมูล Oracle ด้วยมือของ Project M ด้วยการเชื่อม ERP โดยตรง',
+      en: "Rebuilt Check Stock so every branch can scan and count its own stock at any time; replaced Project M's manual Oracle data entry with direct ERP integration.",
+      th: 'พัฒนา Check Stock ขึ้นใหม่ให้ทุกสาขาสแกนตรวจนับทรัพย์ได้เองทุกเวลา; แทนการคีย์ข้อมูล Oracle ด้วยมือของ Project M ด้วยการเชื่อม ERP โดยตรง',
     },
   },
   {
@@ -194,8 +194,8 @@ export const stories: Story[] = [
       th: 'ดูแลหลายระบบพร้อมกัน',
     },
     desc: {
-      en: 'Sustained engineering ownership across 5+ production systems simultaneously while maintaining 99%+ uptime for finance-industry mission-critical infrastructure.',
-      th: 'ดูแลระบบ production มากกว่า 5 ตัวพร้อมกันอย่างต่อเนื่อง พร้อมรักษา uptime 99%+ ให้โครงสร้างพื้นฐานที่สำคัญในอุตสาหกรรมการเงิน',
+      en: 'Maintained 4 production systems side by side, with separate dev and production servers: every change is tested on dev before it reaches production.',
+      th: 'ดูแลระบบ production 4 ระบบพร้อมกัน โดยแยก server dev กับ production และทดสอบทุกการแก้ไขบน dev ก่อนขึ้น production',
     },
   },
 ]
@@ -204,38 +204,42 @@ export const jobs: Job[] = [
   {
     role: 'Software Engineer',
     company: 'Tungthanasin Group (Easy Money)',
-    period: { en: '2023 – Aug 2026', th: '2023 – ส.ค. 2026' },
+    period: { en: 'Aug 2022 – Aug 2026', th: 'ส.ค. 2022 – ส.ค. 2026' },
     bullets: [
       {
-        en: 'Architected and maintained Check Stock — automated 24/7 random stock verification across nationwide branches, eliminating manual processes.',
-        th: 'ออกแบบและดูแล Check Stock — ระบบสุ่มตรวจสต็อกอัตโนมัติ 24/7 ทั่วทุกสาขาทั้งประเทศ ขจัดงานแมนนวลทั้งหมด',
+        en: 'Designed and built Check Stock from the ground up, frontend and backend — branches nationwide scan barcodes to count their own stock at any time, without waiting on each other.',
+        th: 'ออกแบบและพัฒนา Check Stock ขึ้นใหม่ทั้งหน้าเว็บและหลังบ้าน — แต่ละสาขาทั่วประเทศสแกนบาร์โค้ดตรวจนับทรัพย์ได้เองทุกเวลา โดยไม่ต้องรอกัน',
       },
       {
         en: 'Built Project M for foreclosed asset & auction management — replaced manual Oracle data entry with direct ERP integration, clearing long-standing backlog jobs.',
         th: 'สร้าง Project M สำหรับจัดการทรัพย์สินหลุดจำนำและการประมูล — แทนการคีย์ข้อมูล Oracle ด้วยมือด้วยการเชื่อม ERP โดยตรง เคลียร์งานค้างที่สะสมมานาน',
       },
       {
-        en: 'Resolved critical In-Process system failures — traced root causes across Cron Jobs, status logic, and stuck transactions, then recovered every affected record.',
-        th: 'แก้ปัญหาระบบ In-Process — ไล่หาต้นตอตั้งแต่ Cron Job, logic สถานะ ไปจนถึง transaction ที่ค้าง แล้วกู้รายการที่ได้รับผลกระทบกลับมาครบ',
+        en: 'Took over the unfinished In-Process system from its original developer — found why records were missing from its lists and fixed the queries so every record shows.',
+        th: 'รับช่วงระบบ In-Process ที่ผู้พัฒนาเดิมทำค้างไว้ — ไล่หาสาเหตุที่รายการแสดงไม่ครบ แล้วปรับ query จนแสดงข้อมูลได้ครบถ้วน',
       },
       {
-        en: 'Developed ERP Connect for bidirectional automated Oracle ERP data sync — shipped changes to a system in active use with zero downtime.',
-        th: 'พัฒนา ERP Connect สำหรับ sync ข้อมูล Oracle ERP สองทิศทางอัตโนมัติ — ส่งงานขึ้นระบบที่ใช้งานจริงอยู่ได้โดยไม่มี downtime',
+        en: 'Developed ERP Connect for bidirectional automated Oracle ERP data sync — tested on a separate dev server before each production update, so users could keep working.',
+        th: 'พัฒนา ERP Connect สำหรับ sync ข้อมูล Oracle ERP สองทิศทางอัตโนมัติ — ทดสอบบน server dev ที่แยกไว้ก่อนอัปเดตขึ้น production ผู้ใช้จึงใช้งานได้ต่อเนื่อง',
       },
       {
-        en: 'Set up a GitLab CI/CD pipeline where Gemini reviews the code on every merge request.',
-        th: 'ตั้ง pipeline บน GitLab CI/CD ให้ Gemini ช่วย review code ในทุก merge request',
+        en: 'Moved the frontend of the main company website, easymoney.co.th, from PHP to Vue.js.',
+        th: 'ปรับหน้าเว็บ (Frontend) ของเว็บไซต์หลักของบริษัท easymoney.co.th จาก PHP เป็น Vue.js',
       },
       {
-        en: 'Managed 5+ concurrent systems while supporting RPA automation and Gemini website integration.',
-        th: 'ดูแลระบบมากกว่า 5 ตัวพร้อมกัน พร้อมสนับสนุนงานอัตโนมัติ RPA และการเชื่อมต่อเว็บไซต์ Gemini',
+        en: 'Set up GitLab CI/CD to build the web frontend automatically, and helped other company projects adopt Gemini for code review.',
+        th: 'เขียน pipeline บน GitLab CI/CD ให้ build หน้าเว็บอัตโนมัติ และช่วยโปรเจกต์อื่นในบริษัทนำ Gemini มาช่วย review code',
+      },
+      {
+        en: 'Maintained 4 production systems while supporting RPA automation and Gemini website integration.',
+        th: 'ดูแลระบบ production 4 ระบบ พร้อมสนับสนุนงานอัตโนมัติ RPA และการเชื่อมต่อเว็บไซต์ Gemini',
       },
     ],
   },
   {
     role: 'Backend Developer / IT Programmer',
     company: 'AdaSoft',
-    period: '2021 – 2023',
+    period: { en: 'Jun 2021 – Jul 2022', th: 'มิ.ย. 2021 – ก.ค. 2022' },
     bullets: [
       {
         en: 'Developed a POS system with the CodeIgniter framework for clients including PTT FitAuto and KingpowerClick.',
@@ -401,15 +405,15 @@ export const projects: Project[] = [
     ],
     group: 'work',
     badge: internal,
-    meta: 'Easy Money · 2023 – 2026',
+    meta: 'Easy Money · 2022 – 2026',
     desc: {
-      en: 'Nationwide automated stock verification replacing manual branch audits — lead developer & real-time incident responder.',
-      th: 'ระบบสุ่มตรวจสต็อกอัตโนมัติทั่วประเทศ แทนการตรวจนับด้วยมือในแต่ละสาขา — เป็น lead developer และผู้แก้เหตุแบบเรียลไทม์',
+      en: 'Barcode-based stock counting for branches nationwide, with random selection of items to check and found / not-found reports — lead developer & real-time incident responder.',
+      th: 'ระบบตรวจนับทรัพย์ด้วยบาร์โค้ดสำหรับสาขาทั่วประเทศ พร้อมสุ่มรายการตรวจและรายงานพบ/ไม่พบ — เป็น lead developer และผู้แก้เหตุแบบเรียลไทม์',
     },
-    tags: ['PHP', 'JavaScript', 'Vue.js', 'Nuxt.js', 'Vuetify', 'MySQL', 'Cron Jobs', 'Cloudflare'],
+    tags: ['PHP', 'JavaScript', 'Vue.js', 'Nuxt.js', 'Vuetify', 'SQL Server', 'Cron Jobs', 'Cloudflare'],
     outcome: {
-      en: 'Eliminated manual verification; enabled 24/7 automated random checks with immediate production troubleshooting.',
-      th: 'ขจัดการตรวจด้วยมือ; เปิดให้สุ่มตรวจอัตโนมัติ 24/7 พร้อมแก้ปัญหา production ได้ทันที',
+      en: 'Each branch counts its own stock at any time without waiting on others, with hands-on production troubleshooting.',
+      th: 'แต่ละสาขาตรวจนับได้เองทุกเวลาโดยไม่ต้องรอกัน พร้อมแก้ปัญหา production แบบเรียลไทม์',
     },
   },
   {
@@ -418,7 +422,7 @@ export const projects: Project[] = [
     visual: { kind: 'art', art: 'auction' },
     group: 'work',
     badge: internal,
-    meta: 'Easy Money · 2023 – 2026',
+    meta: 'Easy Money · 2022 – 2026',
     desc: {
       en: 'End-to-end auction & foreclosed asset management system with direct Oracle ERP integration, designed from the business process up.',
       th: 'ระบบจัดการและประมูลทรัพย์สินหลุดจำนำแบบครบวงจร เชื่อม Oracle ERP โดยตรง ออกแบบตั้งแต่กระบวนการทำงานจริง',
@@ -435,15 +439,15 @@ export const projects: Project[] = [
     visual: { kind: 'art', art: 'sync' },
     group: 'work',
     badge: internal,
-    meta: 'Easy Money · 2023 – 2026',
+    meta: 'Easy Money · 2022 – 2026',
     desc: {
       en: 'Internal-ERP bridge handling bidirectional automated data synchronization under live production conditions.',
       th: 'สะพานเชื่อมระบบภายในกับ ERP จัดการ sync ข้อมูลสองทิศทางอัตโนมัติภายใต้สภาพ production จริง',
     },
     tags: ['PHP', 'Oracle ERP', 'REST API', 'SQL'],
     outcome: {
-      en: 'Automated import/export workflows; delivered changes to a system in active use with zero downtime.',
-      th: 'ทำ workflow import/export อัตโนมัติ; ปรับปรุงระบบที่ใช้งานจริงอยู่ได้โดยไม่มี downtime',
+      en: 'Automated import/export workflows; updated a system in active use while users kept working.',
+      th: 'ทำ workflow import/export อัตโนมัติ; ปรับปรุงระบบที่ใช้งานจริงโดยผู้ใช้ยังใช้งานได้ต่อเนื่อง',
     },
   },
   {
@@ -452,7 +456,7 @@ export const projects: Project[] = [
     visual: { kind: 'art', art: 'pos' },
     group: 'work',
     badge: { en: 'client', th: 'งานลูกค้า' },
-    meta: 'AdaSoft · 2021 – 2023',
+    meta: 'AdaSoft · 2021 – 2022',
     desc: {
       en: 'Full-featured point-of-sale system for enterprise clients, built with CodeIgniter — product management, orders and sales reporting.',
       th: 'ระบบ Point-of-Sale ครบวงจรสำหรับลูกค้าองค์กร พัฒนาด้วย CodeIgniter รองรับการจัดการสินค้า ออเดอร์ และรายงานยอดขาย',
@@ -519,8 +523,8 @@ export const ui = {
   available: { en: 'Available now · remote or hybrid', th: 'พร้อมเริ่มงานทันที · Remote / Hybrid' } as Localized,
   availableShort: { en: 'Available now', th: 'พร้อมเริ่มงานทันที' } as Localized,
   heroPitch: {
-    en: 'I take business systems from requirements to production and keep them running — five years in finance and pawnshop operations, plus three apps of my own that are live today.',
-    th: 'รับงานระบบตั้งแต่เก็บความต้องการจนขึ้นใช้งานจริง และดูแลให้เดินต่อได้ — 5 ปีในธุรกิจการเงินและโรงรับจำนำ และมีแอปของตัวเองที่เปิดใช้งานจริงอีก 3 ตัว',
+    en: 'I take business systems from requirements to production and keep them running — four years in finance and pawnshop operations, plus three apps of my own that are live today.',
+    th: 'รับงานระบบตั้งแต่เก็บความต้องการจนขึ้นใช้งานจริง และดูแลให้เดินต่อได้ — 4 ปีในธุรกิจการเงินและโรงรับจำนำ และมีแอปของตัวเองที่เปิดใช้งานจริงอีก 3 ตัว',
   } as Localized,
   viewProjects: { en: 'View projects', th: 'ดูผลงาน' } as Localized,
   contactMe: { en: 'Contact', th: 'ติดต่อ' } as Localized,
