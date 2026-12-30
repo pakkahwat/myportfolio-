@@ -180,12 +180,12 @@ export const stories: Story[] = [
   },
   {
     head: {
-      en: 'Self-Directed Legacy System Recovery',
-      th: 'กู้ระบบเดิมด้วยตัวเอง',
+      en: 'Picking Up an Unfinished System',
+      th: 'รับช่วงระบบที่ทำค้างไว้',
     },
     desc: {
-      en: 'Independently diagnosed and repaired a 2-year-old production codebase — uncovering hardcoded date logic (−1 day bug) with zero documentation or handover support.',
-      th: 'วินิจฉัยและซ่อม codebase production อายุ 2 ปีด้วยตัวเอง — เจอ logic วันที่ที่ hardcode ไว้ (บั๊กลบ 1 วัน) โดยไม่มีเอกสารหรือการส่งต่องานใดๆ',
+      en: 'Took over the In-Process system with only brief guidance on its logic — read through the code, found why records were missing from its lists, and fixed the queries.',
+      th: 'รับช่วงระบบ In-Process โดยมีคนช่วยอธิบาย logic ให้พอเข้าใจ แล้วไล่อ่านโค้ดต่อเองจนเจอสาเหตุที่รายการแสดงไม่ครบ และปรับ query จนแสดงได้ครบ',
     },
   },
   {
